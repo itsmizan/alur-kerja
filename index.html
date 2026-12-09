@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analisis Pasar Game Steam 2021–2026 untuk Developer Indie</title>
+<meta name="description" content="Workflow Tugas Besar Big Data: preprocessing data Steam (95.066 aplikasi) dan analisis tren, genre, harga, fitur, serta konsentrasi rekomendasi untuk developer indie.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="atas">
+<a class="skip-link" href="#konten">Lewati ke isi halaman</a>
+
+<header class="site-header">
+  <a class="brand" href="#atas">alur_kerja.ows</a>
+  <nav class="site-nav" aria-label="Bagian halaman">
+    <a href="#alur">Peta alur</a>
+    <a href="#preprocessing">Preprocessing</a>
+    <a href="#p1">P1 Tren</a>
+    <a href="#p2">P2 Genre</a>
+    <a href="#p3">P3 Harga dan fitur</a>
+    <a href="#p4">P4 Konsentrasi</a>
+  </nav>
+  <a class="btn btn-dark btn-small" href="alur_kerja.ows" download>Unduh .ows</a>
+</header>
+
+<main id="konten" tabindex="-1">
+
+  <section class="hero" aria-labelledby="judul">
+    <p class="eyebrow">Orange 3 · Workflow Tugas Besar Big Data</p>
+    <h1 id="judul">Analisis Pasar Game Steam 2021–2026 untuk Developer Indie</h1>
+    <p class="lead">Workflow ini memuat 95.066 aplikasi Steam, membersihkannya sampai menjadi <span class="mono">data_bersih.csv</span>, lalu menjawab empat pertanyaan untuk developer indie: tren rilis per tahun, genre, harga dan fitur, serta konsentrasi rekomendasi.</p>
+    <div class="cta-row">
+      <a class="btn btn-dark" href="#alur">Lihat peta alur</a>
+      <a class="btn btn-light" href="alur_kerja.ows" download>Unduh alur_kerja.ows</a>
+    </div>
+    <dl class="facts">
+      <div>
+        <dt>Widget di kanvas</dt>
+        <dd>40</dd>
+      </div>
+      <div>
+        <dt>Hubungan antarwidget</dt>
+        <dd>40</dd>
+      </div>
+      <div>
+        <dt>Aplikasi Steam pada data mentah</dt>
+        <dd>95.066</dd>
+      </div>
+      <div>
+        <dt>Berkas keluaran preprocessing</dt>
+        <dd class="mono fact-file">data_bersih.csv</dd>
+      </div>
+    </dl>
+    <p class="source-note">Angka di atas dibaca langsung dari berkas .ows dan berkas CSV sumbernya. Berkas .ows hanya menyimpan susunan widget dan pengaturannya, jadi halaman ini menunjukkan cara kerja alurnya, bukan angka hasil per tahun atau per genre.</p>
+  </section>
+
+  <p class="strip" aria-label="Ringkasan berkas">
+    <span>Steam 2021 sampai 2026</span>
+    <span>95.066 aplikasi</span>
+    <span>Orange 3</span>
+    <span>40 widget, 40 hubungan</span>
+  </p>
+
+  <section class="section" id="alur" aria-labelledby="judul-alur">
+    <p class="eyebrow">Peta alur</p>
+    <h2 id="judul-alur">Empat puluh widget, dibaca dari kiri ke kanan</h2>
+    <p class="section-lead">Posisi widget di bawah disusun ulang mengikuti hubungan antarwidget di berkas .ows. Urutan aslinya di kanvas Orange mengikuti kabel yang sama, dari File sampai beberapa ujung akhir di P1 sampai P4. Pilih widget untuk membaca tugasnya, sumber datanya, dan widget berikutnya.</p>
+
+    <div class="controls">
+      <div class="stage-filter" role="group" aria-label="Saring tahap">
+        <button type="button" class="filter-btn" data-stage="all" aria-pressed="true">Semua tahap</button>
+        <button type="button" class="filter-btn" data-stage="pra" aria-pressed="false">Preprocessing</button>
+        <button type="button" class="filter-btn" data-stage="p1" aria-pressed="false">P1 Tren per tahun</button>
+        <button type="button" class="filter-btn" data-stage="p2" aria-pressed="false">P2 Genre</button>
+        <button type="button" class="filter-btn" data-stage="p3" aria-pressed="false">P3 Harga dan fitur</button>
+        <button type="button" class="filter-btn" data-stage="p4" aria-pressed="false">P4 Konsentrasi</button>
+      </div>
+      <div class="search-row">
+        <label for="cari-widget">Cari nama widget</label>
+        <input id="cari-widget" type="search" placeholder="Misalnya Melt atau Group by" autocomplete="off">
+      </div>
+      <div class="zoom-row" role="group" aria-label="Ukuran peta">
+        <button type="button" class="zoom-btn" id="zoom-out">Zoom keluar</button>
+        <span class="zoom-label mono" id="zoom-label">100%</span>
+        <button type="button" class="zoom-btn" id="zoom-in">Zoom masuk</button>
+        <button type="button" class="zoom-btn" id="zoom-fit">Pas kan peta</button>
+      </div>
+    </div>
+
+    <p class="result-count" id="hasil-saring" aria-live="polite">40 widget ditampilkan</p>
+    <p class="filter-empty" id="filter-empty" hidden>Tidak ada widget yang cocok dengan saringan ini. Ubah kata pencarian atau pilih tahap lain.</p>
+
+    <div class="map-grid">
+      <div class="canvas-scroll" id="canvas-scroll" tabindex="0" aria-label="Peta alur workflow. Widget tersusun dari kiri ke kanan mengikuti urutan data, dari File sampai tahap P1 sampai P4.">
+        <div class="canvas-box" id="canvas-box">
+          <div class="canvas-inner" id="canvas-inner">
+            <p class="canvas-loading" id="canvas-loading">Peta alur digambar oleh JavaScript dari data widget di halaman ini.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="detail-card" aria-labelledby="detail-title">
+        <p class="eyebrow eyebrow-small">Detail widget</p>
+        <h3 id="detail-title" tabindex="-1">Belum ada yang dipilih</h3>
+        <div id="detail-body">
+          <p>Pilih widget di peta, atau pilih nama widget dari daftar tahap di bawah, untuk membaca tugasnya, widget asal datanya, dan widget tujuan berikutnya.</p>
+        </div>
+      </aside>
+    </div>
+    <p class="canvas-hint">Geser peta ke samping atau ke bawah untuk melihat widget lain. Gunakan Zoom masuk bila nama widget belum terbaca.</p>
+    <noscript><p class="noscript-note">Peta alur di atas membutuhkan JavaScript. Daftar tahap di bawah tetap dapat dibaca tanpa JavaScript, dan berkas alur_kerja.ows dapat diunduh untuk dibuka di Orange 3.</p></noscript>
+  </section>
+
+  <section class="block block-lime" id="preprocessing" aria-labelledby="judul-pre">
+    <p class="eyebrow">Preprocessing · Widget 0 sampai 12</p>
+    <h2 id="judul-pre">Dari data mentah menjadi data_bersih.csv</h2>
+    <div class="block-grid">
+      <div>
+        <p>Widget File membaca <span class="mono">steam_data_2021_2026.csv</span>. Tiga widget langsung memeriksa isinya: Data Table menampilkan baris mentah apa adanya, Column Statistics mengaudit tiap kolom, dan Box Plot memperlihatkan pencilan harga sebelum ada pengelompokan harga.</p>
+        <p>Unique memeriksa appid yang muncul lebih dari satu kali, dengan tiebreaker instance pertama. Hasilnya diperiksa lagi di Data Table. Formula kemudian menambahkan 26 kolom turunan yang dipakai semua tahap sesudahnya.</p>
+        <p>Select Rows hanya meloloskan baris yang berstatus Sudah rilis dan berjenis Game. Baris lain keluar lewat jalur Unmatched Data menuju Data Table "Baris yang Dikeluarkan", supaya data yang dibuang tetap punya jejak untuk diperiksa. Select Columns menata peran kolom, Column Statistics memvalidasi data bersih, dan Save Data menyimpannya sebagai <span class="mono">data_bersih.csv</span>.</p>
+        <p class="chain-label">Rantai utama preprocessing</p>
+        <ol class="chain">
+          <li><button type="button" class="chip" data-node="0">0 · File</button></li>
+          <li><button type="button" class="chip" data-node="4">4 · Unique</button></li>
+          <li><button type="button" class="chip" data-node="6">6 · Formula</button></li>
+          <li><button type="button" class="chip" data-node="7">7 · Select Rows</button></li>
+          <li><button type="button" class="chip" data-node="9">9 · Select Columns</button></li>
+          <li><button type="button" class="chip" data-node="12">12 · Save Data</button></li>
+        </ol>
+        <p class="chain-note">Widget audit yang bercabang dari File: <button type="button" class="chip chip-inline" data-node="1">1 · Data Table mentah</button> <button type="button" class="chip chip-inline" data-node="2">2 · Column Statistics</button> <button type="button" class="chip chip-inline" data-node="3">3 · Box Plot harga</button></p>
+      </div>
+      <div class="panel">
+        <h3>Kolom yang dibuat Formula</h3>
+        <p>Waktu rilis: <span class="mono">tahun_rilis</span>, <span class="mono">bulan_rilis</span>, <span class="mono">status_rilis</span>. Status Belum rilis dipakai bila tanggal tidak memuat hari, atau bila rilisnya 28 November 2026 sampai seterusnya.</p>
+        <p>Jenis dan pengembang: <span class="mono">jenis_aplikasi</span> membedakan Game dan Perangkat lunak, <span class="mono">tipe_pengembang</span> menandai Indie bila genre memuat Indie.</p>
+        <p>Harga: <span class="mono">kelompok_harga</span>, dengan nilai Gratis, &lt; $5, $5 sampai $9,99, $10 sampai $19,99, dan $20 ke atas.</p>
+        <p>Fitur: <span class="mono">punya_achievement</span>, <span class="mono">punya_cloud</span>, <span class="mono">dukungan_kontroler</span>, <span class="mono">jumlah_fitur</span>, <span class="mono">fitur_steam</span>.</p>
+        <p>Popularitas: <span class="mono">log_rekomendasi</span> adalah log10(recommendations + 1), dan <span class="mono">kelompok_popularitas</span> menandai Hit mulai 5.000 rekomendasi.</p>
+        <p>Genre: <span class="mono">jumlah_genre</span> dan 11 indikator genre, yaitu Free To Play, Massively Multiplayer, Simulation, RPG, Adventure, Sports, Strategy, Casual, Action, Racing, dan Early Access.</p>
+        <p>Identitas: <span class="mono">id_aplikasi</span>, bentuk teks dari appid yang dipakai Melt dan Merge Data di P2.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block block-lilac" id="p1" aria-labelledby="judul-p1">
+    <p class="eyebrow">P1 · Tren indie per tahun</p>
+    <h2 id="judul-p1">Berapa banyak game indie yang rilis tiap tahun, dan berapa median rekomendasinya?</h2>
+    <div class="block-grid">
+      <div>
+        <p>Pivot Table menyilangkan <span class="mono">tahun_rilis</span> dan <span class="mono">tipe_pengembang</span> untuk semua game yang lolos preprocessing. Select Rows lalu mengambil subset Indie saja, dan Group By meringkas subset itu per tahun.</p>
+        <p>Dari ringkasan per tahun itulah tiga widget membaca: Bar Plot untuk jumlah rilis indie per tahun, Bar Plot untuk median rekomendasi per tahun, dan Data Table berisi tabel trennya.</p>
+        <p>Select Rows kedua mengambil Indie yang rilis 2021 sampai 2025, jadi tahun 2026 dikeluarkan dari subset ini. Distributions menggambar <span class="mono">bulan_rilis</span> dari subset yang sama. Subset 2021 sampai 2025 inilah yang menjadi sumber data P2, P3, dan P4.</p>
+      </div>
+      <div class="panel">
+        <h3>Rantai P1</h3>
+        <ol class="chain chain-panel">
+          <li><button type="button" class="chip" data-node="13">13 · Pivot Table</button></li>
+          <li><button type="button" class="chip" data-node="14">14 · Select Rows Indie</button></li>
+          <li><button type="button" class="chip" data-node="15">15 · Group By per tahun</button></li>
+          <li><button type="button" class="chip" data-node="16">16 · Bar Plot jumlah rilis</button></li>
+          <li><button type="button" class="chip" data-node="17">17 · Bar Plot median rekomendasi</button></li>
+          <li><button type="button" class="chip" data-node="18">18 · Data Table tren</button></li>
+          <li><button type="button" class="chip" data-node="19">19 · Select Rows 2021 sampai 2025</button></li>
+          <li><button type="button" class="chip" data-node="20">20 · Distributions bulan rilis</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="block block-cream" id="p2" aria-labelledby="judul-p2">
+    <p class="eyebrow">P2 · Genre</p>
+    <h2 id="judul-p2">Genre apa yang paling sering dipakai, dan genre apa yang median rekomendasinya paling tinggi?</h2>
+    <p class="block-lead">Select Columns memilih sebelas indikator genre hasil Formula. Melt memecah indikator yang lebar itu menjadi baris panjang dengan <span class="mono">id_aplikasi</span> sebagai kunci dan genre serta indikator sebagai isinya. Merge Data menggabungkan kembali recommendations dan kolom lain dari subset indie 2021 sampai 2025 berdasarkan <span class="mono">id_aplikasi</span>, lalu Group By meringkasnya per genre.</p>
+    <ul class="output-rows">
+      <li><button type="button" class="chip" data-node="25">25 · Bar Plot median rekomendasi per genre</button><span>Median recommendations untuk tiap genre sesudah Melt dan Merge Data.</span></li>
+      <li><button type="button" class="chip" data-node="26">26 · Bar Plot jumlah game per genre</button><span>Banyaknya game indie 2021 sampai 2025 untuk tiap genre.</span></li>
+      <li><button type="button" class="chip" data-node="27">27 · Data Table tabel genre</button><span>Tabel ringkasan per genre yang menjadi sumber dua Bar Plot di atas.</span></li>
+    </ul>
+    <p class="chain-note">Rantai P2: <button type="button" class="chip chip-inline" data-node="21">21 · Select Columns</button> <button type="button" class="chip chip-inline" data-node="22">22 · Melt</button> <button type="button" class="chip chip-inline" data-node="23">23 · Merge Data</button> <button type="button" class="chip chip-inline" data-node="24">24 · Group By</button></p>
+  </section>
+
+  <section class="block block-mint" id="p3" aria-labelledby="judul-p3">
+    <p class="eyebrow">P3 · Harga, fitur, dan korelasi</p>
+    <h2 id="judul-p3">Apakah harga dan fitur ikut bergerak bersama rekomendasi?</h2>
+    <div class="block-grid">
+      <div>
+        <p>Dari subset indie 2021 sampai 2025, Box Plot membandingkan <span class="mono">log_rekomendasi</span> antar <span class="mono">kelompok_harga</span>. Group By merangkum per kelompok harga yang sama, dan Bar Plot berikutnya menggambar median recommendations tiap kelompok.</p>
+        <p>Box Plot kedua membandingkan <span class="mono">log_rekomendasi</span> berdasarkan <span class="mono">punya_achievement</span>. Pivot Table menyilangkan <span class="mono">punya_achievement</span> dan <span class="mono">kelompok_harga</span> dengan recommendations sebagai nilai tabelnya.</p>
+        <p>Select Columns memilih variabel numerik untuk Correlations, yang menghitung korelasi Spearman antara recommendations dan price, log_rekomendasi, jumlah_genre, jumlah_fitur, serta indikator genre.</p>
+      </div>
+      <div class="panel">
+        <h3>Widget P3</h3>
+        <ul class="panel-list">
+          <li><button type="button" class="chip chip-inline" data-node="28">28 · Box Plot per kelompok harga</button></li>
+          <li><button type="button" class="chip chip-inline" data-node="29">29 · Group By per kelompok harga</button></li>
+          <li><button type="button" class="chip chip-inline" data-node="30">30 · Bar Plot median per kelompok harga</button></li>
+          <li><button type="button" class="chip chip-inline" data-node="31">31 · Box Plot per achievement</button></li>
+          <li><button type="button" class="chip chip-inline" data-node="32">32 · Pivot Table achievement × harga</button></li>
+          <li><button type="button" class="chip chip-inline" data-node="33">33 · Select Columns variabel numerik</button></li>
+          <li><button type="button" class="chip chip-inline" data-node="34">34 · Correlations Spearman</button></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block block-pink" id="p4" aria-labelledby="judul-p4">
+    <p class="eyebrow">P4 · Konsentrasi dan game hit</p>
+    <h2 id="judul-p4">Seberapa menumpuk rekomendasi pada sedikit game?</h2>
+    <div class="block-grid">
+      <div>
+        <p>Group By pada subset indie 2021 sampai 2025 menyusun ringkasan konsentrasi rekomendasi, yang ditampilkan Data Table P4. Scatter Plot menggambar price melawan log_rekomendasi, dengan warna dari <span class="mono">kelompok_popularitas</span>, supaya game Hit terlihat terpisah dari sisanya.</p>
+        <p>Select Rows terakhir mengambil game Hit saja, yaitu baris dengan <span class="mono">kelompok_popularitas</span> Hit, dan Data Table menampilkan daftar game tersebut.</p>
+      </div>
+      <dl class="spec-list">
+        <div>
+          <dt>Sumbu X Scatter Plot</dt>
+          <dd>price</dd>
+        </div>
+        <div>
+          <dt>Sumbu Y Scatter Plot</dt>
+          <dd>log_rekomendasi</dd>
+        </div>
+        <div>
+          <dt>Warna titik</dt>
+          <dd>kelompok_popularitas</dd>
+        </div>
+        <div>
+          <dt>Kriteria Hit</dt>
+          <dd>recommendations 5.000 atau lebih</dd>
+        </div>
+      </dl>
+    </div>
+    <p class="chain-note">Rantai P4: <button type="button" class="chip chip-inline" data-node="35">35 · Group By konsentrasi</button> <button type="button" class="chip chip-inline" data-node="36">36 · Data Table konsentrasi</button> <button type="button" class="chip chip-inline" data-node="37">37 · Scatter Plot</button> <button type="button" class="chip chip-inline" data-node="38">38 · Select Rows game Hit</button> <button type="button" class="chip chip-inline" data-node="39">39 · Data Table daftar game Hit</button></p>
+  </section>
+
+  <section class="block block-navy" id="membaca" aria-labelledby="judul-baca">
+    <p class="eyebrow eyebrow-light">Cara membaca berkas ini</p>
+    <h2 id="judul-baca">File .ows menyimpan cara kerjanya, bukan hasil akhirnya</h2>
+    <p class="block-lead">Buka <span class="mono">alur_kerja.ows</span> di Orange 3 untuk melihat kanvas aslinya. Widget File di dalamnya menunjuk <span class="mono">steam_data_2021_2026.csv</span>, dan pengaturan tiap widget ikut tersimpan: rumus 26 kolom turunan di Formula, kondisi Sudah rilis dan Game di Select Rows preprocessing, variabel pada tiap plot, dan kriteria Hit di P4.</p>
+    <p class="block-lead">Angka median per tahun atau per genre tidak tersimpan di berkas tersebut. Nilai itu dihitung Orange saat workflow dijalankan dari CSV sumbernya, jadi angka hasil perlu dibaca dari widget output di Orange, bukan dari halaman ini.</p>
+    <div class="cta-row">
+      <a class="btn btn-magenta" href="alur_kerja.ows" download>Unduh alur_kerja.ows</a>
+      <a class="btn btn-outline-light" href="#alur">Lihat lagi peta alur</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p class="footer-brand">alur_kerja.ows</p>
+  <p class="footer-note">Dibangun dari <span class="mono">alur_kerja.ows</span> dan <span class="mono">figma.design.md</span>. Token warna, radius, dan spacing mengikuti figma.design.md. FigmaSans diganti Inter yang tersedia di sistem, dan figmaMono diganti tumpukan mono sistem, sesuai saran pengganti di berkas desain yang sama.</p>
+  <p class="footer-links"><a href="#alur">Peta alur</a> <a href="alur_kerja.ows" download>Unduh .ows</a></p>
+  <p class="footer-caption mono">STEAM 2021 sampai 2026 · 95.066 APLIKASI · ORANGE 3 · SCHEME 2.0</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
