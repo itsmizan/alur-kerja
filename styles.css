@@ -273,8 +273,9 @@ h1 {
   overflow-wrap: anywhere;
 }
 
-.fact-file {
-  font-size: clamp(19px, 1.9vw, 26px);
+.facts dd.fact-file {
+  font-size: clamp(17px, 1.6vw, 22px);
+  letter-spacing: -0.02em;
 }
 
 .source-note {
