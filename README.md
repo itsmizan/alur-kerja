@@ -27,6 +27,14 @@ The same prompt was given to seven models in forked OpenCode sessions on 2026-12
 | alur-kerja4 | hy4-flash-free | ses_da50e9e27ffeiHTJYTz65nIkLL | Original Orange canvas positions, native dialog detail, separate mobile list, written Delivery Gate | No search |
 | alur-kerja5 | seaglass-alpha-free | ses_da50e40aeffeJ5EIRsCQXj6Xyi | Layered topology layout with original coordinates preserved in lists, extensive design notes | Heaviest data file, no stage filter buttons found |
 | alur-kerja6 | flint-40b-free | ses_da50d7d0effeFFp1KqNM8QNe60 | Complete readable page with stage sections | No search, no zoom, no design notes |
-| alur-kerja7 | deepseek-v4.1-flash-free | ses_da50d2e28ffeILjRX5zECKiJ68 | Only attempt that recomputed the pipeline from the CSV: clean counts, per-year and per-genre medians, Spearman matrix, Lorenz data, top hits | No website in the folder, only data and computation scripts |
+| alur-kerja7 | deepseek-v4.1-flash-free | ses_da50d2e28ffeILjRX5zECKiJ68 | Only attempt that recomputed the pipeline from the CSV: clean counts, per-year and per-genre medians, Spearman matrix, Lorenz data, top hits | No website in the folder, only data and computation scripts. The session stopped at the free-plan daily message limit (owner screenshot: limit reset 2026-12-10 07:51) on a 200K context model with repeated compaction, after computing stats but before building the page |
 
 The recurring practice across all seven: antislop DURING, Figma tokens as direction, data extracted from the `.ows` instead of invented, and no fabricated result numbers in the workflow pages. The deepest data work (alur-kerja7) and the most complete interaction work (alur-kerja4) came from different sessions, which is why this repository keeps the verified build and documents the rest.
+
+## Production practice behind this trial
+
+Owner context added 2026-12-09, after the first comparison:
+
+- DeepSeek V4.1 Flash Free is the production builder for the owner's cPanel work with antislop, with one shared exception: kuekita was built by DeepSeek together with the Arena coding router, while preview and the other HTML or web app work is full DeepSeek. Local evidence in `Projects/kuekita`: a `DESIGN.md` with declared dials (ENERGY 3 / RHYTHM 2 / MOTION 1) and `anti-slop/audit-001-2026-11-25.md`, a full AFTER-mode audit with 16 findings. The main site mihamizan.me is also antislop-built, per owner.
+- The folder 7 gap is a limit artifact, not a capability result. DeepSeek reached the daily free message cap mid-task (screenshot evidence from the owner) with a 200K context that compacted repeatedly. It still finished the full statistical recomputation before stopping.
+- Model roles, per owner and session timestamps in `opencode.db`: Muse Ember 1.1 is the currently reliable model for verified builds. SubQ Savant carries the largest context (owner-reported 1.2M) and was the slowest completed build (65.8 minutes wall time in the database). Seaglass was second slowest (51.5 minutes wall time).
